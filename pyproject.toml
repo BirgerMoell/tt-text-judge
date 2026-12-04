@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tt-text-judge"
+version = "0.1.0"
+description = "A traceable LLM-as-judge evaluator for Swedish text based on TT-språket."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "AI Sweden" }]
+dependencies = []
+
+[project.scripts]
+tt-judge = "tt_text_judge.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tt_text_judge = ["data/*.json"]
+
